@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EncryptEase</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>EncryptEase Web App</h1>
+  <form method="POST">
+    <textarea name="text" placeholder="Enter your text..." required></textarea><br>
+
+    <label>Method:</label>
+    <select name="method" onchange="toggleKeyField(this.value)">
+      <option value="Caesar">Caesar Cipher</option>
+      <option value="Base64">Base64</option>
+      <option value="AES">AES</option>
+    </select><br>
+
+    <div id="keyField">
+      <input type="number" name="key" placeholder="Enter Caesar Key">
+    </div>
+
+    <button type="submit" name="action" value="Encrypt">Encrypt</button>
+    <button type="submit" name="action" value="Decrypt">Decrypt</button>
+  </form>
+
+  {% if result %}
+    <h3>Result:</h3>
+    <textarea readonly>{{ result }}</textarea>
+  {% endif %}
+
+  <script>
+    function toggleKeyField(method) {
+      document.getElementById('keyField').style.display = (method === 'Caesar') ? 'block' : 'none';
+    }
+    window.onload = () => toggleKeyField(document.querySelector('select').value);
+  </script>
+</body>
+</html>
